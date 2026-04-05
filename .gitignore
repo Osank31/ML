@@ -35,3 +35,7 @@
 *.thm
 .DS_Store
 *.bak
+
+__pycache__/
+*.py[cod]
+venv/

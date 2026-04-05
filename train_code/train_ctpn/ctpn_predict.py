@@ -39,7 +39,7 @@ def get_det_boxes(image,display = True):
     image = resize(image, height=720)
     image_c = image.copy()
     h, w = image.shape[:2]
-    image = image.astype(np.float32) - config.IMAGE_MEAN
+    image = image.astype(float) - config.IMAGE_MEAN
     image = torch.from_numpy(image.transpose(2, 0, 1)).unsqueeze(0).float()
 
     with torch.no_grad():

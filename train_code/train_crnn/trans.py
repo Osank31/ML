@@ -182,8 +182,8 @@ class Crop(TransBase):
         org = np.array([[0,np.random.randint(0,self.maxv)],
                         [w,np.random.randint(0,self.maxv)],
                         [0,h-np.random.randint(0,self.maxv)],
-                        [w,h-np.random.randint(0,self.maxv)]],np.float32)
-        dst = np.array([[0, 0], [w, 0], [0, h], [w, h]], np.float32)
+                        [w,h-np.random.randint(0,self.maxv)]],float)
+        dst = np.array([[0, 0], [w, 0], [0, h], [w, h]], float)
         M = cv2.getPerspectiveTransform(org,dst)
         res = cv2.warpPerspective(img,M,(w,h))
         return getpilimage(res)
@@ -216,8 +216,8 @@ class Crop2(TransBase):
         org = np.array([[left - np.random.randint(0, self.maxv_w), top + np.random.randint(-self.maxv_h, self.maxv_h//2)],
                         [right + np.random.randint(0, self.maxv_w), top + np.random.randint(-self.maxv_h, self.maxv_h//2)],
                         [left - np.random.randint(0, self.maxv_w), bottom - np.random.randint(-self.maxv_h, self.maxv_h//2)],
-                        [right + np.random.randint(0, self.maxv_w), bottom - np.random.randint(-self.maxv_h, self.maxv_h//2)]], np.float32)
-        dst = np.array([[0, 0], [w, 0], [0, h], [w, h]], np.float32)
+                        [right + np.random.randint(0, self.maxv_w), bottom - np.random.randint(-self.maxv_h, self.maxv_h//2)]], float)
+        dst = np.array([[0, 0], [w, 0], [0, h], [w, h]], float)
         M = cv2.getPerspectiveTransform(org,dst)
         res = cv2.warpPerspective(img,M,(w,h))
         return getpilimage(res)
